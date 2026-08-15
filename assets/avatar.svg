@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e222b"/>
+      <stop offset="50%" stop-color="#14171f"/>
+      <stop offset="100%" stop-color="#0d0f14"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  <!-- Outer circle border -->
+  <rect width="120" height="120" rx="32" fill="url(#avatarGrad)" stroke="#2d3748" stroke-width="1.5"/>
+  
+  <!-- Subtle circuit lines -->
+  <path d="M 20 60 H 45 L 55 45 H 100" stroke="#2d3748" stroke-width="1.2" stroke-dasharray="2 3" fill="none"/>
+  <path d="M 20 80 H 65 L 75 95 H 100" stroke="#2d3748" stroke-width="1.2" stroke-dasharray="2 3" fill="none"/>
+  
+  <!-- Monogram OO / AI Node -->
+  <g transform="translate(60, 60)">
+    <!-- Stylized Outer Ring -->
+    <circle r="30" fill="none" stroke="url(#accentGrad)" stroke-width="2.5" stroke-dasharray="140 20" stroke-linecap="round"/>
+    <circle r="20" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-opacity="0.4"/>
+    
+    <!-- Central Monogram Character 'O' & 'D' -->
+    <text x="0" y="7" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="800" font-size="22" fill="#ffffff" letter-spacing="-0.5">OO</text>
+    
+    <!-- Pulse indicator dot -->
+    <circle cx="21" cy="-21" r="4.5" fill="#34d399" filter="url(#glow)"/>
+    <circle cx="21" cy="-21" r="2.5" fill="#ffffff"/>
+  </g>
+</svg>
