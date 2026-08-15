@@ -56,6 +56,32 @@ html {
   overflow-x: hidden;
   background-color: var(--color-dark);
   font-size: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+/* ─── Custom Project Scrollbar (Single & Seamless) ────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-mint);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 body {
@@ -1049,6 +1075,15 @@ body[data-bg="dark"] .nav-status {
   display: block;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .work-row,
+  .work-row *,
+  .contact-row,
+  .contact-row * {
+    cursor: none !important;
+  }
+}
+
 @media (pointer: coarse) {
   .cursor-label {
     display: none !important;
@@ -1068,8 +1103,31 @@ body[data-bg="dark"] .nav-status {
   opacity: 0;
   pointer-events: none;
   transform: translateY(30px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
   transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.case-overlay::-webkit-scrollbar,
+.more-overlay::-webkit-scrollbar {
+  width: 6px;
+}
+
+.case-overlay::-webkit-scrollbar-track,
+.more-overlay::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.case-overlay::-webkit-scrollbar-thumb,
+.more-overlay::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+}
+
+.case-overlay::-webkit-scrollbar-thumb:hover,
+.more-overlay::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-mint);
 }
 
 .case-overlay.active,
